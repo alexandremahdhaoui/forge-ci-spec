@@ -24,8 +24,12 @@ build:
       command: "true"
 
 test:
+  - name: lint-license
+    runner: forge://license-lint
+
   - name: vectors
     runner: forge://generic-test-runner
     spec:
       command: sh
-      args: ["hack/validate.sh"]
+      args:
+        - "hack/validate.sh"
