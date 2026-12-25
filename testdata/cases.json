@@ -85,7 +85,10 @@
             "substages": [
               {
                 "name": "release-artifacts",
-                "engine": "release-artifacts"
+                "engine": "release-artifacts",
+                "uses": [
+                  "build/executables"
+                ]
               }
             ]
           }
@@ -640,7 +643,10 @@
             "substages": [
               {
                 "name": "default",
-                "engine": "rel"
+                "engine": "rel",
+                "uses": [
+                  "build/default"
+                ]
               }
             ]
           }
