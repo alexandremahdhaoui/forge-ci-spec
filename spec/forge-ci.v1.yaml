@@ -318,8 +318,9 @@ properties:
                 description: >-
                   Substages of EARLIER stages, as <stage>/<substage>, whose
                   built artifacts this one reads. Absent means everything
-                  every earlier stage built, which is what every substage
-                  read before this key existed. Each entry must name a
+                  every earlier stage built. An empty list means nothing, so
+                  a stage that builds a release reads no file that a test
+                  wrote. Each entry must name a
                   substage of a stage before this one; that rule is
                   semantic. A compute engine that carries files between
                   jobs carries only these.
