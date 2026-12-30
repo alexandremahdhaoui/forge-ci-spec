@@ -190,6 +190,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Resource'
+        secretNames:
+          type: array
+          items:
+            type: string
+          description: >-
+            The environment variables from which this engine reads a secret,
+            and the secrets that it declares. The core hands these names to
+            each run of the pipeline, so that no output shows their values.
 
     ReconcileInput:
       type: object
@@ -289,6 +297,14 @@ components:
             Not required. An older manager that never sets it reports false,
             and a caller then continues past its changes rather than
             stopping for a run that will never come.
+        secretNames:
+          type: array
+          items:
+            type: string
+          description: >-
+            The environment variables from which this manager reads a secret.
+            The core hands these names to each run of the pipeline, so that no
+            output shows their values.
 
     TriggerOutput:
       type: object
@@ -406,6 +422,14 @@ components:
             $ref: '#/components/schemas/RepoCheckout'
         root:
           type: string
+        secretNames:
+          type: array
+          items:
+            type: string
+          description: >-
+            The environment variables that hold a declared secret of this
+            pipeline. The engine hides their values in everything that it
+            prints or returns.
         spec:
           $ref: '#/components/schemas/Spec'
 
