@@ -188,6 +188,14 @@ components:
             of an artifact engine, so the job that signs the image learns the
             repository from the pipeline and not from the build. Absent means
             that the substage has no image.
+        publicKeys:
+          type: string
+          description: >-
+            The file with the public keys that check the signature of the
+            image, as a path below the root. The core reads it from the key
+            publicKeys of an artifact engine, so the job that signs the image
+            proves that its private key belongs to one of these keys. Absent
+            means that the substage has no image.
 
     DeclareOutput:
       type: object
